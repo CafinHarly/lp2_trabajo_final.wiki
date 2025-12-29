@@ -63,12 +63,13 @@ Una vez cargada la página, se extraen los datos del código HTML.
 - `soup.find("div", class_="...")` : Busca el primer cuadro de resultados (la película principal).
 - `item.select("picture img")` : Localiza todas las imágenes dentro de ese cuadro, que corresponden a los logos de los servicios de streaming.
 
+# 3. Proceso y guardado ⚙️ 
 ## Filtro de datos 🧹 
 Este bloque decide qué información es útil y cuales no son relavantes.
 - `img.get("alt")` : Extrae el texto alternativo de las imágenes. JustWatch coloca el nombre de la plataforma (ej. "Netflix") en este atributo.
 - `", ".join(...)` : Junta todos los nombres encontrados (Netflix, Disney+, etc.) en una sola cadena de texto separada por comas.
 
-## Proceso y guardado ⚙️ 
+## Comparación y unión 🔗 
 Proceso para unir la fuente 1 y 2
 - `pd.read_csv(...).head(70)` : Lee el archivo de la Fuente 2 y toma solo las primeras 70 películas para procesar.
-- `df.to_csv(...)` : Guarda el resultado final en [text](url), creando el primer vínculo oficial entre los datos de la API y los del Scraping.
+- `df.to_csv(...)` : Guarda el resultado final en [`datos_integrados_f1_f2.csv`](datos_integrados_f1_f2.csv), creando el primer vínculo oficial entre los datos de la API y los del Scraping.
