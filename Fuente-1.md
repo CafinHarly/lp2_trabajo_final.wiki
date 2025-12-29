@@ -94,4 +94,4 @@ Este bloque decide qué información es útil y cuales no son relavantes.
 ## Comparación y unión 🔗 
 Proceso para unir la fuente 1 y 2
 - `pd.read_csv(...).head(70)` : Lee el archivo de la Fuente 2 y toma solo las primeras 70 películas para procesar.
-- `df.to_csv(...)` : Guarda el resultado final en [`datos_integrados_f1_f2.csv`](https://github.com/CafinHarly/lp2_trabajo_final/blob/main/datos_integrados_f1_f2.csv), creando el primer vínculo oficial entre los datos de la API y los del Scraping.
+- `df.to_csv(...)` : Guarda el resultado final en [`datos_integrados_f1_f2.csv`](https://github.com/CafinHarly/lp2_trabajo_final/blob/main/datos_integrados_f1_f2.csv), creando el primer vínculo oficial entre los datos de la fuente 1 y 2.
