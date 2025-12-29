@@ -54,3 +54,69 @@ La función `buscar_peliculas_generales` se encarga de recolectar los códigos d
 - `params = {"s": kw, ...}` : Envía la palabra clave a la API para buscar títulos que la contengan.
 - `imdb_ids.add(item["imdbID"])` : El dato más importante. Guarda el `imdbID` (ej: `tt0076759`), que es el código único universal de cada película.
 - `time.sleep(0.3)` : Una pequeña pausa para no saturar el servidor de la API y evitar que bloqueen la llave.
+
+# Extracción de detalles 🔍 
+Una vez que tiene los IDs, la función obtener_detalle_peliculas pide la información completa de cada una.
+```
+def obtener_detalle_peliculas(imdb_ids):
+    registros = []
+    total_a_procesar = min(len(imdb_ids), MAX_PELICULAS)
+    
+    print(f"🚀 Paso 2: Extrayendo detalles de {total_a_procesar} películas...")
+
+    for i, imdb_id in enumerate(imdb_ids):
+        if i >= MAX_PELICULAS:
+            break
+
+        params = {
+            "i": imdb_id,
+            "apikey": API_KEY
+        }
+
+        try:
+            response = requests.get(BASE_URL, params=params)
+            data = response.json()
+
+            if data.get("Response") == "True":
+                registros.append({
+                    "imdb_id": data["imdbID"],
+                    "titulo": data["Title"],
+                    "anio": data["Year"],
+                    "genero": data["Genre"],
+                    "rating_imdb": float(data["imdbRating"]) if data["imdbRating"] != "N/A" else None
+                })
+                # Esto te permite ver el progreso en VS Code
+                print(f"   [{i+1}/{total_a_procesar}] Procesado: {data['Title']}")
+        except Exception as e:
+            print(f"      Error al obtener detalle de {imdb_id}: {e}")
+
+        time.sleep(0.3)
+
+    return pd.DataFrame(registros)
+```
+## Información por pelicula
+- `params = {"i": imdb_id, ...}` : Ya no busca por palabra, sino que pide "los detalles de esta película específica" usando su ID.
+- `registros.append({...})` : Crea un diccionario con el título, año, género y el rating (calificación) de la película.
+- `pd.DataFrame(registros)` : Convierte toda la lista de películas en una tabla organizada de Pandas.
+
+# Ejecución y guardado 🏹 
+```
+if __name__ == "__main__":
+    start_time = time.time() # Para medir cuánto tarda
+    
+    ids = buscar_peliculas_generales(KEYWORDS_GENERALES)
+    df_api = obtener_detalle_peliculas(ids)
+
+    # Guardar el archivo
+    df_api.to_csv("datos_peliculas_generales_omdb.csv", index=False)
+
+    print("\n" + "="*30)
+    print("✨ ¡EXTRACCIÓN EXITOSA!")
+    print(f"📊 Total: {len(df_api)} películas guardadas.")
+    print(f"🕒 Tiempo total: {round(time.time() - start_time, 2)} segundos.")
+    print("="*30)
+    print(df_api.head())
+```
+- `ids = buscar_peliculas_generales(...)` : Llama a la primera función para obtener la lista de IDs.
+- `df_api = obtener_detalle_peliculas(ids)` : Pasa esos IDs a la segunda función para obtener los datos finales.
+- `df_api.to_csv("datos_peliculas_generales_omdb.csv", ...)` : Guarda todo en el archivo CSV que luego leerán la Fuente 1 y la Fuente 4.
