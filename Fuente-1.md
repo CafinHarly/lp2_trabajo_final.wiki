@@ -63,7 +63,29 @@ Una vez cargada la página, se extraen los datos del código HTML.
 - `soup.find("div", class_="...")` : Busca el primer cuadro de resultados (la película principal).
 - `item.select("picture img")` : Localiza todas las imágenes dentro de ese cuadro, que corresponden a los logos de los servicios de streaming.
 
-# 3. Proceso y guardado ⚙️ 
+# 3. Proceso y guardado ⚙️
+```
+if __name__ == "__main__":
+    print("🎬 Iniciando Scraping de 70 títulos...")
+    
+    # Cargar los 70 de la Fuente 2
+    df = pd.read_csv("datos_peliculas_generales_omdb.csv").head(70)
+    
+    driver = configurar_driver()
+    resultados = []
+
+    for i, fila in df.iterrows():
+        print(f"🔍 [{i+1}/70] Analizando: {fila['titulo']}")
+        plataformas = scrapear_plataformas(driver, fila['titulo'])
+        resultados.append(plataformas)
+        time.sleep(1) # Pausa de cortesía
+
+    driver.quit()
+
+    # Guardar integración Fuente 1 + Fuente 2
+    df.to_csv("datos_integrados_f1_f2.csv", index=False)
+    print("\n✅ Archivo 'datos_integrados_f1_f2.csv' generado con éxito.")
+```
 ## Filtro de datos 🧹 
 Este bloque decide qué información es útil y cuales no son relavantes.
 - `img.get("alt")` : Extrae el texto alternativo de las imágenes. JustWatch coloca el nombre de la plataforma (ej. "Netflix") en este atributo.
@@ -72,4 +94,4 @@ Este bloque decide qué información es útil y cuales no son relavantes.
 ## Comparación y unión 🔗 
 Proceso para unir la fuente 1 y 2
 - `pd.read_csv(...).head(70)` : Lee el archivo de la Fuente 2 y toma solo las primeras 70 películas para procesar.
-- `df.to_csv(...)` : Guarda el resultado final en [`datos_integrados_f1_f2.csv`](./datos_integrados_f1_f2.csv), creando el primer vínculo oficial entre los datos de la API y los del Scraping.
+- `df.to_csv(...)` : Guarda el resultado final en [`datos_integrados_f1_f2.csv`](https://github.com/CafinHarly/lp2_trabajo_final/blob/main/datos_integrados_f1_f2.csv), creando el primer vínculo oficial entre los datos de la API y los del Scraping.
