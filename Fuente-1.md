@@ -1,4 +1,4 @@
-# 1. Configuración del agente 🔧  
+# Configuración del agente 🔧  
 
 ```
 def configurar_driver():
@@ -19,7 +19,7 @@ Este bloque prepara el agente que navegará por internet para recopilar la infor
   + `--headless` : Permite que el navegador se ejecute en segundo plano sin abrir una ventana visual.
 - `webdriver.Chrome(...)` : Instala y lanza el controlador de Chrome automáticamente usando `ChromeDriverManager`.
 
-# 2. Búsqueda de información 🔍 
+# Búsqueda de información 🔍 
 
 ```
 def scrapear_plataformas(driver, titulo):
@@ -52,18 +52,18 @@ def scrapear_plataformas(driver, titulo):
     except:
         return "Error en conexión"
 ```
-## Preparacion 📑 
+## Preparacion 
 - `url = f".../buscar?q={titulo...}"` : Construye la dirección web de JustWatch Perú, reemplazando los espacios del título de la película por `%20` (formato URL estándar).
 - `driver.get(url)` : Ordena al navegador que cargue esa página específica.
 - `time.sleep(4)` : Es una pausa obligatoria. El sitio usa JavaScript para cargar los logos de las plataformas; si el código lee la página demasiado rápido, no encontrará nada porque aún no han "aparecido" en pantalla.
 
-## Extracción de datos 📊 
+## Extracción de datos 
 Una vez cargada la página, se extraen los datos del código HTML.
 - `BeautifulSoup(driver.page_source, ...)` : Convierte el código fuente de la página web en un formato que Python puede analizar fácilmente.
 - `soup.find("div", class_="...")` : Busca el primer cuadro de resultados (la película principal).
 - `item.select("picture img")` : Localiza todas las imágenes dentro de ese cuadro, que corresponden a los logos de los servicios de streaming.
 
-# 3. Proceso y guardado ⚙️
+# Proceso y guardado ⚙️
 ```
 if __name__ == "__main__":
     print("🎬 Iniciando Scraping de 70 títulos...")
@@ -86,12 +86,12 @@ if __name__ == "__main__":
     df.to_csv("datos_integrados_f1_f2.csv", index=False)
     print("\n✅ Archivo 'datos_integrados_f1_f2.csv' generado con éxito.")
 ```
-## Filtro de datos 🧹 
+## Filtro de datos  
 Este bloque decide qué información es útil y cuales no son relavantes.
 - `img.get("alt")` : Extrae el texto alternativo de las imágenes. JustWatch coloca el nombre de la plataforma (ej. "Netflix") en este atributo.
 - `", ".join(...)` : Junta todos los nombres encontrados (Netflix, Disney+, etc.) en una sola cadena de texto separada por comas.
 
-## Comparación y unión 🔗 
+## Comparación y unión 
 Proceso para unir la fuente 1 y 2
 - `pd.read_csv(...).head(70)` : Lee el archivo de la Fuente 2 y toma solo las primeras 70 películas para procesar.
 - `df.to_csv(...)` : Guarda el resultado final en [`datos_integrados_f1_f2.csv`](https://github.com/CafinHarly/lp2_trabajo_final/blob/main/datos_integrados_f1_f2.csv), creando el primer vínculo oficial entre los datos de la fuente 1 y 2.
