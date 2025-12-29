@@ -4,4 +4,6 @@ Este sistema es una solución integral de Ciencia de Datos y Desarrollo Web dise
 
 El proyecto surge de la necesidad de consolidar información dispersa en la web. Mientras que plataformas como **OMDb** ofrecen metadatos técnicos, **JustWatch** detalla la disponibilidad de streaming y **Kaggle** provee datos históricos financieros. Este sistema actúa como un puente que unifica estas fuentes en una única base de datos enriquecida para la toma de decisiones o análisis de mercado.
 
-A continuación se presentará la documentación del código
+A continuación se presentará la documentación del código por archivo
+
+## Fuente 1
