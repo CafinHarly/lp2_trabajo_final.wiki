@@ -52,4 +52,23 @@ def scrapear_plataformas(driver, titulo):
     except:
         return "Error en conexión"
 ```
+## Preparacion 📑 
+- `url = f".../buscar?q={titulo...}"` : Construye la dirección web de JustWatch Perú, reemplazando los espacios del título de la película por `%20` (formato URL estándar).
+- `driver.get(url)` : Ordena al navegador que cargue esa página específica.
+- `time.sleep(4)` : Es una pausa obligatoria. El sitio usa JavaScript para cargar los logos de las plataformas; si el código lee la página demasiado rápido, no encontrará nada porque aún no han "aparecido" en pantalla.
 
+## Extracción de datos 📊 
+Una vez cargada la página, se extraen los datos del código HTML.
+- `BeautifulSoup(driver.page_source, ...)` : Convierte el código fuente de la página web en un formato que Python puede analizar fácilmente.
+- `soup.find("div", class_="...")` : Busca el primer cuadro de resultados (la película principal).
+- `item.select("picture img")` : Localiza todas las imágenes dentro de ese cuadro, que corresponden a los logos de los servicios de streaming.
+
+## Filtro de datos 🧹 
+Este bloque decide qué información es útil y cuales no son relavantes.
+- `img.get("alt")` : Extrae el texto alternativo de las imágenes. JustWatch coloca el nombre de la plataforma (ej. "Netflix") en este atributo.
+- `", ".join(...)` : Junta todos los nombres encontrados (Netflix, Disney+, etc.) en una sola cadena de texto separada por comas.
+
+## Proceso y guardado ⚙️ 
+Proceso para unir la fuente 1 y 2
+- `pd.read_csv(...).head(70)` : Lee el archivo de la Fuente 2 y toma solo las primeras 70 películas para procesar.
+- `df.to_csv(...)` : Guarda el resultado final en [text](url), creando el primer vínculo oficial entre los datos de la API y los del Scraping.
