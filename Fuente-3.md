@@ -51,7 +51,7 @@ if __name__ == "__main__":
 - `os.path.join(path, "movies_metadata.csv")` : Localiza el archivo específico de metadatos dentro de la carpeta descargada.
 - `pd.read_csv(..., low_memory=False)` : Carga el archivo usando Pandas. El parámetro `low_memory=False` es vital aquí porque este archivo es muy grande y contiene columnas con tipos de datos mixtos que podrían dar error de otra forma.
 - `columnas_seleccionadas` : Es una lista para filtrar solo ciertos datos
-- `df_final.dropna(...)` : Elimina cualquier fila que no tenga título o fecha de estreno, asegurando que los datos que pasen a la siguiente etapa sean de alta calidad.
+- `df_final.dropna(...)` : Elimina cualquier fila que no tenga título o fecha de estreno, asegurando que los datos que pasen a la siguiente etapa sean de alta calidad.  
 Para finalizar, se guarda el resultado procesado
 - `nombre_salida = "fuente_3_peliculas_limpio.csv"` : Crea un archivo nuevo, mucho más ligero y fácil de leer que el original de Kaggle.
 - `encoding='utf-8'` : Asegura que los caracteres especiales (como tildes o la letra ñ) se guarden correctamente.
