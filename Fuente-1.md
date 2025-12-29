@@ -1,3 +1,4 @@
+El archivo [`fuente1_Scraping_Duro.py`](https://github.com/CafinHarly/lp2_trabajo_final/blob/main/fuente1_Scraping_Duro.py) es el encargado de realizar el Web Scraping, una técnica para extraer información directamente de la interfaz visual de una página web cuando no existe una API disponible para obtener ese dato específico.
 # Configuración del agente 🔧  
 
 ```
