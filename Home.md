@@ -1,5 +1,5 @@
 Este sistema es una solución integral de Ciencia de Datos y Desarrollo Web diseñada para rastrear la salud financiera de las películas y su presencia en el ecosistema de streaming actual.
-![Logotipo de PopcornDB](https://raw.githubusercontent.com/CafinHarly/lp2_trabajo_final/refs/heads/main/images/popcorndb_logo_light.png)
+
 
 # Visión General 📌 
 
